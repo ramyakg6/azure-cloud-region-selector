@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Azure Region Selector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Azure Region Selector</h1>
+    <p>Compare regions for one Azure service on live price, estimated latency and data residency.</p>
+  </header>
+
+  <main class="layout">
+    <form id="form" class="panel controls" autocomplete="off">
+      <fieldset>
+        <legend>What are you deploying?</legend>
+        <label>Service
+          <select id="service"></select>
+        </label>
+        <label>SKU
+          <input id="sku" list="sku-list" required maxlength="64" spellcheck="false">
+          <datalist id="sku-list"></datalist>
+        </label>
+        <label>Currency
+          <select id="currency">
+            <option value="USD">USD ($)</option>
+            <option value="INR">INR (₹)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="GBP">GBP (£)</option>
+          </select>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Where are your users?</legend>
+        <label>City
+          <select id="city"></select>
+        </label>
+        <button type="button" id="locate" class="link">Use my browser location</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Data residency</legend>
+        <label>Data must stay in
+          <select id="residency"></select>
+        </label>
+        <div class="seg" role="radiogroup" aria-label="Residency strictness">
+          <label><input type="radio" name="mode" value="strict" checked> Required</label>
+          <label><input type="radio" name="mode" value="preferred"> Preferred</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>What matters most?</legend>
+        <label class="slider">Price <output id="o-wp">5</output>
+          <input type="range" id="wp" min="0" max="10" value="5"></label>
+        <label class="slider">Latency <output id="o-wl">5</output>
+          <input type="range" id="wl" min="0" max="10" value="5"></label>
+        <label class="slider">Compliance <output id="o-wc">5</output>
+          <input type="range" id="wc" min="0" max="10" value="5"></label>
+      </fieldset>
+
+      <button type="submit" id="go" class="primary">Find best region</button>
+    </form>
+
+    <section class="results" aria-live="polite">
+      <div id="empty" class="panel note">
+        Choose a service and SKU, then select <b>Find best region</b>. Prices come straight from the Azure Retail Prices API.
+      </div>
+      <div id="out" hidden>
+        <div id="top" class="panel top-pick"></div>
+        <div class="legend">
+          <span><i class="sw price"></i>Price</span>
+          <span><i class="sw latency"></i>Latency</span>
+          <span><i class="sw compliance"></i>Compliance</span>
+          <span class="hint">Bar length = overall score</span>
+        </div>
+        <ol id="list" class="rows"></ol>
+        <p class="foot">Latency is estimated from distance (about 200 km/ms in fibre, 1.6× route factor, 5 ms overhead), not measured. Prices are pay-as-you-go Linux list prices for 730 hours a month.</p>
+      </div>
+      <div id="err" class="panel error" role="alert" hidden></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
