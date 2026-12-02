@@ -8,7 +8,8 @@ on:
   workflow_dispatch:
 
 env:
-  AZURE_WEBAPP_NAME: your-app-name      # <- change to your App Service name
+  AZURE_WEBAPP_NAME: azure-cloud-region-selec
+     # <- change to your App Service name
   NODE_VERSION: '20.x'
 
 jobs:
