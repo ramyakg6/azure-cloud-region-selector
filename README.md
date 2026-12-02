@@ -6,6 +6,7 @@ A web app that recommends the best Azure region for a service using:
 - **Latency**: estimated round-trip time from the user's city (great-circle distance, 200 km/ms in fibre, 1.6x route factor, 5 ms overhead)
 - **Compliance**: data-residency rules (India, EU, UK, US, Canada, Asia-Pacific), either *required* (filter) or *preferred* (score)
 
+
 `score = wp*priceScore + wl*latencyScore + wc*complianceFit` (weights normalised; price and latency min-max normalised across candidate regions).
 
 ## Run locally
