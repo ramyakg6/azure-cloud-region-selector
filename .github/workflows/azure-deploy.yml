@@ -10,7 +10,7 @@ on:
 env:
   AZURE_WEBAPP_NAME: azure-cloud-region-selec
      # <- change to your App Service name
-  NODE_VERSION: '20.x'
+  NODE_VERSION: '24.x'
 
 jobs:
   build-test:
