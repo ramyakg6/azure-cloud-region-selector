@@ -45,6 +45,9 @@
           <input id="sku" list="sku-list" required maxlength="64" spellcheck="false">
           <datalist id="sku-list"></datalist>
         </label>
+        <label>Instances
+          <input id="count" type="number" min="1" max="100" value="1" inputmode="numeric">
+        </label>
         <label>Currency
           <select id="currency">
             <option value="USD">USD ($)</option>
@@ -93,7 +96,13 @@
         <p>Choose a service and SKU, then select <b>Find best region</b>. Prices come straight from the Azure Retail Prices API.</p>
       </div>
       <div id="out" hidden>
+        <div id="notice" class="notice" role="status" hidden></div>
         <div id="top" class="top-pick"></div>
+        <div class="actions">
+          <button type="button" id="save" class="ghost">Save result</button>
+          <button type="button" id="share" class="ghost">Copy share link</button>
+          <button type="button" id="csv" class="ghost">Download CSV</button>
+        </div>
         <div class="legend">
           <span><i class="sw price"></i>Price</span>
           <span><i class="sw latency"></i>Latency</span>
@@ -104,6 +113,10 @@
         <p class="foot">Latency is estimated from distance (about 200 km/ms in fibre, 1.6× route factor, 5 ms overhead), not measured. Prices are pay-as-you-go Linux list prices for 730 hours a month.</p>
       </div>
       <div id="err" class="panel error" role="alert" hidden></div>
+      <section id="saved" class="saved-wrap" hidden>
+        <h2>Saved results</h2>
+        <ul id="saved-list" class="saved"></ul>
+      </section>
     </section>
   </main>
 
