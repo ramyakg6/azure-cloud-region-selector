@@ -63,3 +63,13 @@ test('recommend() ranks mocked Retail Prices API data', async () => {
   assert.strictEqual(out.results[0].id, 'centralindia');
   assert.ok(Math.abs(out.results[0].hourly - 0.10) < 1e-9); // Windows meter ignored
 });
+
+test('reports the currency Azure returned and multiplies by instance count', async () => {
+  const body = { Items: [{ armRegionName: 'centralindia', retailPrice: 0.1, unitOfMeasure: '1 Hour',
+    productName: 'Virtual Machines Dsv5 Series', skuName: 'D2s v5', currencyCode: 'USD' }] };
+  const out = await recommend({ sku: 'Standard_MOCK_2', currency: 'INR', count: 3,
+    origin: { lat: 12.97, lon: 77.59 }, fetchImpl: async () => ({ ok: true, json: async () => body }) });
+  assert.strictEqual(out.query.currency, 'USD');
+  assert.strictEqual(out.query.requestedCurrency, 'INR');
+  assert.ok(Math.abs(out.results[0].price - 0.1 * 730 * 3) < 1e-6);
+});
