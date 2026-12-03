@@ -22,13 +22,16 @@ app.get('/api/recommend', async (req, res) => {
   try {
     const q = req.query;
     let origin;
-    if (q.lat !== undefined && q.lon !== undefined) origin = { lat: +q.lat, lon: +q.lon };
-    else if (CITIES[q.city]) origin = CITIES[q.city];
+    if (q.lat !== undefined && q.lon !== undefined) {
+      origin = { lat: +q.lat, lon: +q.lon };
+      if (!(Math.abs(origin.lat) <= 90 && Math.abs(origin.lon) <= 180)) throw new Error('Location is out of range');
+    } else if (Object.hasOwn(CITIES, q.city)) origin = CITIES[q.city];
 
     const data = await recommend({
       service: q.service || 'vm',
       sku: String(q.sku || '').trim(),
-      currency: (q.currency || 'USD').toUpperCase(),
+      currency: String(q.currency || 'USD').toUpperCase(),
+      count: q.count,
       residency: q.residency || 'any',
       mode: q.mode === 'preferred' ? 'preferred' : 'strict',
       origin,
